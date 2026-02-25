@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El interés compuesto: la 8va maravilla del mundo | OLAGG</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --accent: #00ff88;
+    --accent2: #ff3b6b;
+    --accent3: #ffd700;
+    --text: #f0f0f0;
+    --muted: #888;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.7;
+    font-size: 17px;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 60%, rgba(0,255,136,0.07) 0%, transparent 70%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 60px,
+      rgba(255,255,255,0.02) 60px, rgba(255,255,255,0.02) 61px
+    ),
+    repeating-linear-gradient(
+      90deg, transparent, transparent 60px,
+      rgba(255,255,255,0.02) 60px, rgba(255,255,255,0.02) 61px
+    );
+    pointer-events: none;
+  }
+
+  .tag {
+    display: inline-block;
+    background: rgba(0,255,136,0.1);
+    border: 1px solid rgba(0,255,136,0.3);
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 10vw, 110px);
+    line-height: 0.92;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+  }
+
+  h1 span { color: var(--accent); }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: var(--muted);
+    max-width: 600px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-quote {
+    background: var(--card);
+    border-left: 3px solid var(--accent);
+    padding: 20px 28px;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: var(--text);
+    max-width: 560px;
+    font-size: 18px;
+  }
+
+  .hero-quote cite {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--accent);
+    font-style: normal;
+    letter-spacing: 1px;
+  }
+
+  /* ARTICLE BODY */
+  .article {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .article p {
+    margin-bottom: 24px;
+    color: #ccc;
+    font-weight: 300;
+  }
+
+  .article p strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 5vw, 48px);
+    letter-spacing: 1px;
+    margin: 60px 0 20px;
+    color: var(--text);
+  }
+
+  h2 .accent { color: var(--accent); }
+
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(0,255,136,0.05), rgba(0,255,136,0.02));
+    border: 1px solid rgba(0,255,136,0.2);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin: 32px 0;
+  }
+
+  .highlight-box p { margin: 0; color: var(--text); font-size: 18px; }
+
+  /* GOALS TABLE */
+  .section-full {
+    background: var(--surface);
+    padding: 80px 24px;
+    margin: 0;
+  }
+
+  .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 6vw, 64px);
+    margin-bottom: 48px;
+    line-height: 1;
+  }
+
+  .goals-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .goal-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    align-items: center;
+    gap: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .goal-card:hover {
+    border-color: rgba(0,255,136,0.3);
+    transform: translateX(4px);
+  }
+
+  .goal-emoji {
+    font-size: 36px;
+    text-align: center;
+  }
+
+  .goal-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .goal-info .goal-desc {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .goal-times {
+    text-align: right;
+  }
+
+  .time-with {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .time-without {
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-top: 2px;
+  }
+
+  .time-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* BIG GOALS COMPARISON */
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 600px) {
+    .comparison-grid { grid-template-columns: 1fr; }
+    .goal-card { grid-template-columns: 48px 1fr; }
+    .goal-times { grid-column: 1 / -1; text-align: left; }
+  }
+
+  .compare-card {
+    background: var(--card);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .compare-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .compare-header .emoji { font-size: 28px; }
+  .compare-header h3 { font-size: 20px; font-weight: 600; }
+  .compare-header .amount { font-size: 13px; color: var(--muted); }
+
+  .compare-body { padding: 24px; }
+
+  .compare-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .compare-row:last-child { border-bottom: none; }
+
+  .compare-row .label { font-size: 13px; color: var(--muted); }
+  .compare-row .value { font-weight: 600; font-size: 15px; }
+  .compare-row .value.green { color: var(--accent); }
+  .compare-row .value.red { color: var(--accent2); }
+  .compare-row .value.gold { color: var(--accent3); }
+
+  /* CHART */
+  .chart-wrap {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 32px;
+    margin-top: 48px;
+    border: 1px solid var(--border);
+  }
+
+  .chart-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .chart-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  canvas { width: 100% !important; }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  /* MILESTONES */
+  .milestones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .milestone {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+
+  .milestone:hover { border-color: rgba(0,255,136,0.3); }
+
+  .milestone .year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .milestone .year-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .milestone .amount {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .milestone .deposited {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .milestone .interest {
+    font-size: 12px;
+    color: var(--accent);
+    margin-top: 2px;
+  }
+
+  /* WARNING BOX */
+  .warning-box {
+    background: rgba(255,59,107,0.08);
+    border: 1px solid rgba(255,59,107,0.3);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin: 48px 0;
+  }
+
+  .warning-box .warning-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--accent2);
+    margin-bottom: 12px;
+  }
+
+  .warning-box p { color: #ccc; margin: 0; font-weight: 300; }
+
+  /* CLOSING */
+  .closing {
+    text-align: center;
+    padding: 80px 24px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(0,255,136,0.06) 0%, transparent 70%);
+  }
+
+  .closing-quote {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 6vw, 64px);
+    line-height: 1.1;
+    max-width: 700px;
+    margin: 0 auto 24px;
+  }
+
+  .closing-quote .accent { color: var(--accent); }
+  .closing-quote .red { color: var(--accent2); }
+
+  .closing p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 500px;
+    margin: 0 auto;
+    font-style: italic;
+  }
+
+  .byline {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 60px;
+    letter-spacing: 1px;
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+  }
+
+  /* COUNTER ANIMATION */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate { animation: fadeUp 0.6s ease forwards; }
+
+  .ratio-badge {
+    display: inline-block;
+    background: rgba(255,215,0,0.1);
+    border: 1px solid rgba(255,215,0,0.3);
+    color: var(--accent3);
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    margin-left: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="tag">By Nico del Pino · OLAGG</div>
+  <h1>La <span>8va</span><br>maravilla<br>del mundo.</h1>
+  <p class="hero-sub">El secreto mejor guardado del sistema financiero. El que lo entiende, lo recibe. El que no, lo paga.</p>
+  <div class="hero-quote">
+    "El interés compuesto es la octava maravilla del mundo. El que lo entiende, lo gana. El que no, lo paga."
+    <cite>— Albert Einstein (atribuido)</cite>
+  </div>
+</section>
+
+<!-- ARTICLE TEXT: INTRO -->
+<div class="article">
+  <p class="byline">By: Nico del Pino</p>
+
+  <p>Hay un juego que corre en silencio. No hace ruido. No tiene publicidad. No aparece en los noticieros. Y sin embargo, es el mecanismo más poderoso que existe para construir riqueza desde cero.</p>
+
+  <p>Se llama <strong>interés compuesto</strong>. Y funciona así: tu dinero genera ganancia. Esa ganancia se suma a tu dinero. Y al mes siguiente, todo eso junto genera más ganancia todavía. Y así, cada mes, el número crece no en línea recta sino en curva. Despacio al principio. Después, imparable.</p>
+
+  <p>El problema es que el sistema no tiene ningún incentivo para enseñártelo. Porque si lo entendés y empezás a usarlo, dejás de necesitar crédito. Dejás de pagar intereses. Dejás de ser el que financia el juego de otros.</p>
+
+  <p>El interés compuesto trabaja para vos o en tu contra. No tiene neutral. Cada mes que pagás una tarjeta de crédito con saldo, el banco cobra interés compuesto sobre tu deuda. Cada mes que tu plata está parada en una cuenta bancaria, la inflación aplica su propio interés compuesto negativo sobre tus ahorros.</p>
+
+  <div class="highlight-box">
+    <p>La pregunta no es si el interés compuesto va a operar en tu vida. Ya está operando. La pregunta es: <strong>¿a favor de quién?</strong></p>
+  </div>
+
+  <h2>El juego empieza con <span class="accent">$1 por día.</span></h2>
+
+  <p>No $100. No $1.000. Un dólar por día. El precio de un café, de una factura, de algo que la mayoría gastamos sin pensarlo.</p>
+
+  <p>Si tomás ese dólar diario y lo invertís consistentemente en el S&P500, el índice que agrupa las 500 empresas más grandes del mundo y que históricamente rindió alrededor del <strong>10% anual</strong> durante los últimos 50 años, esto es lo que podés construir.</p>
+</div>
+
+<!-- GOALS SECTION -->
+<section class="section-full">
+  <div class="section-inner">
+    <div class="section-label">Tu mapa de progreso</div>
+    <div class="section-title">¿Qué podés comprar<br>ahorrando $1/día?</div>
+
+    <div class="goals-grid">
+      <div class="goal-card">
+        <div class="goal-emoji">📱</div>
+        <div class="goal-info">
+          <h3>Celular</h3>
+          <div class="goal-desc">Trabajar desde cualquier lugar · $100</div>
+        </div>
+        <div class="goal-times">
+          <div class="time-with">99 días</div>
+          <div class="time-without">~100 días sin interés</div>
+          <div class="time-label">con 10% anual</div>
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <div class="goal-emoji">🚲</div>
+        <div class="goal-info">
+          <h3>Bicicleta</h3>
+          <div class="goal-desc">Hacer delivery, moverse gratis · $200</div>
+        </div>
+        <div class="goal-times">
+          <div class="time-with">196 días</div>
+          <div class="time-without">~207 días sin interés</div>
+          <div class="time-label">con 10% anual</div>
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <div class="goal-emoji">🛶</div>
+        <div class="goal-info">
+          <h3>Kayak</h3>
+          <div class="goal-desc">Alquilar por hora, generar ingresos · $250</div>
+        </div>
+        <div class="goal-times">
+          <div class="time-with">243 días</div>
+          <div class="time-without">~250 días sin interés</div>
+          <div class="time-label">con 10% anual</div>
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <div class="goal-emoji">💻</div>
+        <div class="goal-info">
+          <h3>Laptop</h3>
+          <div class="goal-desc">Trabajar online, freelancing global · $500</div>
+        </div>
+        <div class="goal-times">
+          <div class="time-with">471 días</div>
+          <div class="time-without">~500 días sin interés</div>
+          <div class="time-label">con 10% anual</div>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top: 32px; color: var(--muted); font-size: 14px;">Para metas pequeñas, la diferencia con o sin interés es menor. El interés compuesto necesita tiempo para despertar. Mirá lo que pasa con las metas grandes:</p>
+
+    <!-- BIG GOALS -->
+    <div class="comparison-grid" style="margin-top: 20px;">
+      <div class="compare-card">
+        <div class="compare-header">
+          <span class="emoji">🚗</span>
+          <div>
+            <h3>Auto</h3>
+            <div class="amount">$5,000</div>
+          </div>
+        </div>
+        <div class="compare-body">
+          <div class="compare-row">
+            <span class="label">🛏 Colchón (0%)</span>
+            <span class="value red">13.7 años</span>
+          </div>
+          <div class="compare-row">
+            <span class="label">📈 Invertido (10%)</span>
+            <span class="value green">8.7 años</span>
+          </div>
+          <div class="compare-row">
+            <span class="label">⚡ Tiempo que ahorrás</span>
+            <span class="value gold">5 años menos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-card">
+        <div class="compare-header">
+          <span class="emoji">🏠</span>
+          <div>
+            <h3>Casa / Entrada</h3>
+            <div class="amount">$50,000</div>
+          </div>
+        </div>
+        <div class="compare-body">
+          <div class="compare-row">
+            <span class="label">🛏 Colchón (0%)</span>
+            <span class="value red">136 años</span>
+          </div>
+          <div class="compare-row">
+            <span class="label">📈 Invertido (10%)</span>
+            <span class="value green">27 años</span>
+          </div>
+          <div class="compare-row">
+            <span class="label">⚡ Tiempo que ahorrás</span>
+            <span class="value gold">109 años menos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top: 32px;">
+      <p>Guardás la misma plata. Ponés el mismo esfuerzo. La diferencia es <strong>dónde guardás</strong>. El colchón te hace esperar 136 años para una casa. El mercado, 27.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GROWTH CHART -->
+<div class="article">
+  <h2>La curva que<br><span class="accent">cambia todo.</span></h2>
+  <p>Los primeros años, el interés compuesto parece lento. Aburrido. Casi invisible. Muchos se rinden acá. El secreto es que la magia ocurre en la segunda mitad. Cuando los intereses generan más que tus propios aportes.</p>
+</div>
+
+<section class="section-full">
+  <div class="section-inner">
+    <div class="chart-wrap">
+      <div class="chart-title">$1/día invertido al 10% anual — 30 años</div>
+      <div class="chart-sub">Lo que depositás vs. lo que el tiempo construye por vos</div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#00ff88"></div>Balance total</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#334"></div>Lo que depositaste</div>
+      </div>
+      <canvas id="growthChart" height="300"></canvas>
+    </div>
+
+    <div style="margin-top: 16px; padding: 20px 24px; background: var(--card); border-radius: 12px; border: 1px solid var(--border);">
+      <p style="color: var(--muted); font-size: 13px; margin: 0;">
+        📌 Al año 30, depositaste <strong style="color: var(--text);">$10,958</strong> en total. Tu balance es <strong style="color: var(--accent);">$68,809</strong>. Los intereses generaron <strong style="color: var(--accent3);">$57,851</strong> — <strong style="color: var(--text);">más de 5 veces lo que pusiste vos.</strong>
+      </p>
+    </div>
+
+    <div class="milestones">
+      <div class="milestone">
+        <div class="year-label">año</div>
+        <div class="year">5</div>
+        <div class="amount">$2,357</div>
+        <div class="deposited">Pusiste $1,826</div>
+        <div class="interest">+$531 de intereses</div>
+      </div>
+      <div class="milestone">
+        <div class="year-label">año</div>
+        <div class="year">10</div>
+        <div class="amount">$6,235</div>
+        <div class="deposited">Pusiste $3,653</div>
+        <div class="interest">+$2,583 de intereses</div>
+      </div>
+      <div class="milestone">
+        <div class="year-label">año</div>
+        <div class="year">15</div>
+        <div class="amount">$12,616</div>
+        <div class="deposited">Pusiste $5,479</div>
+        <div class="interest">+$7,137 de intereses</div>
+      </div>
+      <div class="milestone">
+        <div class="year-label">año</div>
+        <div class="year">20</div>
+        <div class="amount">$23,115</div>
+        <div class="deposited">Pusiste $7,306</div>
+        <div class="interest">+$15,810 de intereses</div>
+      </div>
+      <div class="milestone">
+        <div class="year-label">año</div>
+        <div class="year">25</div>
+        <div class="amount">$40,389</div>
+        <div class="deposited">Pusiste $9,132</div>
+        <div class="interest">+$31,257 de intereses</div>
+      </div>
+      <div class="milestone">
+        <div class="year-label">año</div>
+        <div class="year">30</div>
+        <div class="amount">$68,809</div>
+        <div class="deposited">Pusiste $10,958</div>
+        <div class="interest">+$57,851 de intereses</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLE: THE CATCH -->
+<div class="article">
+  <h2>El único <span class="accent">truco</span><br>que necesitás saber.</h2>
+
+  <p>El interés compuesto tiene una condición. Una sola. Pero es innegociable.</p>
+
+  <p><strong>No podés retirarlo antes de tiempo.</strong></p>
+
+  <p>Porque la curva de crecimiento no es lineal. Es exponencial. Y la magia ocurre en los últimos años, no en los primeros. Si retirás en el año 10, te perdés el 80% de lo que ibas a construir.</p>
+
+  <p>Es exactamente como abandonar una partida cuando ya pusiste 100 horas. Sí, tenés experiencia acumulada. Pero el endgame, donde todo ese esfuerzo se multiplica, nunca lo vas a ver.</p>
+
+  <p>El enemigo número uno del interés compuesto no es la volatilidad del mercado. No es una crisis económica. Es la impaciencia.</p>
+
+  <div class="warning-box">
+    <div class="warning-title">⚠️ El retiro anticipado es el game over del interés compuesto.</div>
+    <p>Cada vez que retirás antes, reseteas el contador. Perdés los intereses acumulados. Y lo más importante: perdés el tiempo que ya no podés recuperar. El tiempo es el único recurso que no se puede comprar.</p>
+  </div>
+
+  <h2>El sistema que<br><span class="accent">no quiere</span> que sepas esto.</h2>
+
+  <p>Pensá por un segundo: ¿por qué nadie te enseñó esto en la escuela? ¿Por qué los bancos no te explican el interés compuesto cuando te ofrecen una tarjeta de crédito?</p>
+
+  <p>Porque el interés compuesto funciona en las dos direcciones.</p>
+
+  <p>Cuando pedís un crédito, el banco cobra interés compuesto sobre tu deuda. Cada mes que no pagás el saldo completo, ese interés se suma al capital. Y el mes siguiente, pagás interés sobre el interés. El banco gana más cuanto más tiempo tardás en pagar.</p>
+
+  <p>Cuando invertís, el mecanismo es idéntico. Pero ahora el que gana sos vos.</p>
+
+  <p>El sistema prefiere que seas el que paga y no el que cobra. Y la diferencia entre uno y otro no es el ingreso que tenés. Es si entendés cómo funciona el juego.</p>
+
+  <hr class="divider">
+
+  <p>Ahorrando un dólar por día. Consistentemente. Sin retirarlo. Dejando que el tiempo haga su trabajo. Eso es todo.</p>
+
+  <p>No hace falta un MBA. No hace falta un sueldo alto. No hace falta vivir en un país con economía estable. Solo hace falta entender la mecánica y tener la disciplina de no abandonar la partida.</p>
+
+  <p>El interés compuesto es democrático en un sentido muy específico: no le importa de dónde venís. Solo le importa cuándo empezaste y cuánto tiempo te quedás.</p>
+
+  <p>El mejor momento para empezar fue hace diez años. El segundo mejor momento es hoy.</p>
+</div>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="closing-quote">
+    El que lo entiende,<br><span class="accent">lo recibe.</span><br>El que no,<br><span class="red">lo paga.</span>
+  </div>
+  <p>El interés compuesto no hace distinción entre ricos y pobres. Solo entre los que empezaron y los que esperaron el momento perfecto.</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+// Data: $1/day at 10% annual, monthly compounding
+const years = [];
+const balances = [];
+const deposited = [];
+const interests = [];
+
+const monthlyRate = 0.10 / 12;
+const monthlyDeposit = 30.44;
+
+let balance = 0;
+let totalDeposited = 0;
+
+for (let month = 1; month <= 360; month++) {
+  balance = balance * (1 + monthlyRate) + monthlyDeposit;
+  totalDeposited += monthlyDeposit;
+  if (month % 12 === 0) {
+    const year = month / 12;
+    years.push('Año ' + year);
+    balances.push(Math.round(balance));
+    deposited.push(Math.round(totalDeposited));
+    interests.push(Math.round(balance - totalDeposited));
+  }
+}
+
+const ctx = document.getElementById('growthChart').getContext('2d');
+
+const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+gradient.addColorStop(0, 'rgba(0, 255, 136, 0.3)');
+gradient.addColorStop(1, 'rgba(0, 255, 136, 0)');
+
+new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: years,
+    datasets: [
+      {
+        label: 'Balance total',
+        data: balances,
+        borderColor: '#00ff88',
+        backgroundColor: gradient,
+        borderWidth: 2.5,
+        fill: true,
+        tension: 0.4,
+        pointRadius: 0,
+        pointHoverRadius: 6,
+        pointHoverBackgroundColor: '#00ff88',
+      },
+      {
+        label: 'Lo que depositaste',
+        data: deposited,
+        borderColor: 'rgba(255,255,255,0.15)',
+        backgroundColor: 'rgba(255,255,255,0.03)',
+        borderWidth: 1.5,
+        fill: true,
+        tension: 0.4,
+        pointRadius: 0,
+        borderDash: [4, 4],
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#16161f',
+        borderColor: 'rgba(255,255,255,0.1)',
+        borderWidth: 1,
+        titleColor: '#f0f0f0',
+        bodyColor: '#888',
+        padding: 12,
+        callbacks: {
+          label: (ctx) => {
+            const val = ctx.raw.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+            return ` ${ctx.dataset.label}: ${val}`;
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: { color: 'rgba(255,255,255,0.04)' },
+        ticks: { color: '#555', font: { size: 11 }, maxTicksLimit: 10 }
+      },
+      y: {
+        grid: { color: 'rgba(255,255,255,0.04)' },
+        ticks: {
+          color: '#555',
+          font: { size: 11 },
+          callback: (v) => '$' + v.toLocaleString()
+        }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
